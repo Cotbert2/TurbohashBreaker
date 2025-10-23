@@ -23,7 +23,7 @@ from multiprocessing import Process
 
 start_time = time.perf_counter()
 
-def commonHashBreaker(hash_value, hash_type, dictionary_path):
+def common_hash_breaker(hash_value, hash_type, dictionary_path):
     #valiate if the hash type is supported
 
     if hash_type not in ["md5", "sha1", "sha256", "sha3", "blake2"]:
@@ -41,53 +41,38 @@ def commonHashBreaker(hash_value, hash_type, dictionary_path):
             print(f"Tipo de hash: {hash_type}")
             print(f"diccionario: {dictionary_path}")
 
-            password = password.strip()
-            hasher = Hasher(password)
+            compare_hash(password, hash_type, hash_value)
 
-            # Calcular el hash
-            if hash_type == "md5":
-                current_hash = hasher.hash_md5()
-            elif hash_type == "sha1":
-                current_hash = hasher.hash_sha1()
-            elif hash_type == "sha256":
-                current_hash = hasher.hash_sha256()
-            elif hash_type == "sha3":
-                current_hash = hasher.hash_sha3()
-            elif hash_type == "blake2":
-                current_hash = hasher.hash_blake2()
 
-            # Comparar el hash
-            if current_hash == hash_value:
-                print(f"Contraseña encontrada: {password}")
-                end_time = time.perf_counter()
-                print(f"Tiempo de ejecución: {end_time - start_time} segundos")
-                sys.exit(0)
+def compare_hash(password, hash_type, hash_value):
+    password = password.strip()
+    hasher = Hasher(password)
+
+    # Calcular el hash
+    if hash_type == "md5":
+        current_hash = hasher.hash_md5()
+    elif hash_type == "sha1":
+        current_hash = hasher.hash_sha1()
+    elif hash_type == "sha256":
+        current_hash = hasher.hash_sha256()
+    elif hash_type == "sha3":
+        current_hash = hasher.hash_sha3()
+    elif hash_type == "blake2":
+        current_hash = hasher.hash_blake2()
+
+    # Comparar el hash
+    if current_hash == hash_value:
+        print(f"Contraseña encontrada: {password}")
+        end_time = time.perf_counter()
+        print(f"Tiempo de ejecución: {end_time - start_time} segundos")
+        sys.exit(0)
+
 
 def process_chunk(hash_value, hash_type, chunk):
     for password in chunk:
-        password = password.strip()
-        hasher = Hasher(password)
+        compare_hash(password, hash_type, hash_value)
 
-        # Calcular el hash
-        if hash_type == "md5":
-            current_hash = hasher.hash_md5()
-        elif hash_type == "sha1":
-            current_hash = hasher.hash_sha1()
-        elif hash_type == "sha256":
-            current_hash = hasher.hash_sha256()
-        elif hash_type == "sha3":
-            current_hash = hasher.hash_sha3()
-        elif hash_type == "blake2":
-            current_hash = hasher.hash_blake2()
-
-        # Comparar el hash
-        if current_hash == hash_value:
-            print(f"Contraseña encontrada: {password}")
-            end_time = time.perf_counter()
-            print(f"Tiempo de ejecución: {end_time - start_time} segundos")
-            os._exit(0)
-
-def turboHashBreaker(hash_value, hash_type, dictionary_path):
+def turbo_hash_breaker(hash_value, hash_type, dictionary_path):
     cpus = os.cpu_count()
     print(f"Number of CPU's: {cpus}")
 
@@ -146,7 +131,7 @@ def main():
     print(f"Hash: {hash_value}")
     print(f"Tipo de hash: {hash_type}")
     print(f"Ruta al diccionario: {dictionary_path}")
-    turboHashBreaker(hash_value, hash_type, dictionary_path)
+    turbo_hash_breaker(hash_value, hash_type, dictionary_path)
 
 if __name__ == "__main__":
     main()

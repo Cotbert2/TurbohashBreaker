@@ -1,0 +1,6 @@
+projectKey=lab-py
+serverUrl=http://localhost:9000
+serverVersion=25.10.0.114319
+dashboardUrl=http://localhost:9000/dashboard?id=lab-py
+ceTaskId=d0cae8ad-767c-489c-aaf6-4172c3089af4
+ceTaskUrl=http://localhost:9000/api/ce/task?id=d0cae8ad-767c-489c-aaf6-4172c3089af4

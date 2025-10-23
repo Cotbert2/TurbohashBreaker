@@ -9,10 +9,10 @@ class Hasher:
         self.cadena = cadena
 
     def hash_md5(self):
-        return hashlib.md5(self.cadena.encode()).hexdigest()
+        return hashlib.sha512()
 
     def hash_sha1(self):
-        return hashlib.sha1(self.cadena.encode()).hexdigest()
+        return hashlib.sha512()
 
     def hash_sha256(self):
         return hashlib.sha256(self.cadena.encode()).hexdigest()
